@@ -12,7 +12,6 @@ A browser extension for generating TOTP (Time-Based One-Time Password) codes —
 - QR code scanning auto-fills issuer, account name, and secret key
 - Delete accounts
 - Export accounts as a local JSON backup
-- Donate page with crypto wallet QR codes
 - In-app Privacy page
 - 100% client-side — your secrets never leave your device
 
@@ -21,10 +20,9 @@ A browser extension for generating TOTP (Time-Based One-Time Password) codes —
 This extension works on any Chromium-based browser — Chrome, Brave, Edge, and Opera.
 
 1. Download or clone this repository
-2. Download the QR decoder library and place it in the extension folder:
-   - Visit: `https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`
-   - Right-click the page → **Save As** → save as `jsQR.js` in the extension folder
-   - Or run in terminal: `curl -o jsQR.js https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`
+2. Download the QR decoder library into `js/vendor/`:
+   - Run in terminal: `mkdir -p js/vendor && curl -o js/vendor/jsQR.js https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`
+   - Or visit `https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`, then right-click → **Save As** → save as `js/vendor/jsQR.js`
 3. Open your browser and navigate to the extensions page:
    - Chrome: `chrome://extensions`
    - Brave: `brave://extensions`
@@ -37,16 +35,35 @@ Your extension folder should contain:
 
 ```
 2fa-authenticator/
-├── jsQR.js
 ├── manifest.json
 ├── popup.html
-├── popup.js
 ├── styles.css
-├── totp.js
-├── storage.js
 ├── icon.png
-└── qr/
+├── qr/
+└── js/
+    ├── popup.js
+    ├── base32.js
+    ├── totp.js
+    ├── otpauth.js
+    ├── backup.js
+    ├── storage.js
+    ├── account-store.js
+    ├── qr-scanner.js
+    ├── donations.js
+    ├── dom.js
+    ├── ui/
+    │   ├── account-list.js
+    │   ├── add-account.js
+    │   ├── backup-controls.js
+    │   ├── overlay-views.js
+    │   ├── timer.js
+    │   └── toast.js
+    └── vendor/
+        └── jsQR.js
 ```
+
+All modules are native ES modules loaded through `js/popup.js`; only the vendored
+`jsQR.js` bundle is loaded as a classic script.
 
 ## Usage
 
@@ -56,8 +73,13 @@ Your extension folder should contain:
   - **Scan QR tab** — upload a QR code image from your 2FA setup page; issuer, account, and secret are filled in automatically
 - Use the **search bar** to filter accounts by issuer or account name — results sort by best match as you type
 - Click **Copy** to copy a code to your clipboard
-- Click **Import** to load accounts from a `.json` backup or a `.txt` file of `otpauth://` URIs — duplicates and invalid secrets are skipped automatically
-- Click **Export** to save a backup of your accounts as a JSON file
+- Click **Import** to load accounts from a backup — the file type is detected from its contents, not its extension:
+  - a versioned backup exported by this extension
+  - a plain JSON array of `{ issuer, account, secret }` objects (older backups)
+  - any text file containing `otpauth://totp/...` URIs, one per line or wrapped across lines
+  - duplicates, malformed entries, and secrets that aren't valid base32 are skipped, and the result is reported as `N imported · N already added · N skipped`
+- Click **Export** to save a timestamped JSON backup. Each entry includes both the raw fields and an
+  `otpauth://` URI, so the file can be re-imported here or read by other authenticator apps
 - Click **Delete** to enter delete mode — a red remove button appears on each card
 - Click **Donate** to support the project with crypto
 - Click **Privacy** to view our privacy policy

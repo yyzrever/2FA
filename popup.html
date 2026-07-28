@@ -42,7 +42,7 @@
         <input id="issuer" placeholder="Issuer (e.g. Google)" maxlength="15" />
         <input id="account" placeholder="Account (e.g. you@email.com)" maxlength="20" />
 
-        <div class="secret-tabs">
+        <div class="secret-tabs" id="secretTabs">
           <button class="secret-tab active" id="tabType" type="button">Type</button>
           <button class="secret-tab" id="tabScan" type="button">📷 Scan QR</button>
         </div>
@@ -69,8 +69,8 @@
     </div>
 
     <div class="footer-actions">
-      <div style="display:flex;gap:8px;">
-        <label id="importLabel" class="btn-ghost" style="cursor:pointer;">Import<input type="file" id="importFileInput" accept=".json,.txt" class="hidden" /></label>
+      <div class="footer-actions-group">
+        <label id="importLabel" class="btn-ghost">Import<input type="file" id="importFileInput" accept=".json,.txt,.csv,text/plain,application/json" class="hidden" /></label>
         <button id="exportBtn" class="btn-ghost">Export</button>
       </div>
       <button id="deleteModeBtn" class="btn-ghost btn-danger">Delete</button>
@@ -165,9 +165,7 @@
     </div>
   </div>
 
-  <script src="jsQR.js"></script>
-  <script src="totp.js"></script>
-  <script src="storage.js"></script>
-  <script src="popup.js"></script>
+  <script src="js/vendor/jsQR.js"></script>
+  <script type="module" src="js/popup.js"></script>
 </body>
 </html>

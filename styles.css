@@ -388,6 +388,20 @@ body {
   border-top: 1px solid #21262d;
 }
 
+.footer-actions-group {
+  display: flex;
+  gap: 8px;
+}
+
+#importLabel {
+  cursor: pointer;
+}
+
+.copy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .footer-nav {
   display: flex;
   align-items: center;
