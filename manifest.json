@@ -1,16 +1,20 @@
 {
   "manifest_version": 3,
   "name": "2FA Authenticator",
-  "version": "1.1.0",
-  "description": "Offline TOTP authenticator. Your secrets never leave your device.",
-  "permissions": ["storage", "clipboardWrite"],
+  "version": "2.0.0",
+  "description": "Free forever 2FA codes, 100% offline and ad free. Passcode lock, encrypted backups, QR scan and 12 languages",
+  "permissions": ["storage", "clipboardWrite", "alarms"],
+  "background": {
+    "service_worker": "js/background.js",
+    "type": "module"
+  },
   "icons": {
-    "128": "icon.png"
+    "128": "icons/icon.png"
   },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "128": "icon.png"
+      "128": "icons/icon.png"
     }
   }
 }

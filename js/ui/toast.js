@@ -1,10 +1,15 @@
 const TOAST_ID = "importToast";
-const VISIBLE_MS = 3500;
+const VISIBLE_MS = 4500;
 const FADE_MS = 300;
+
+let hideTimer = 0;
+let removeTimer = 0;
 
 export function showToast(message, type = "success") {
   if (!message) return;
 
+  clearTimeout(hideTimer);
+  clearTimeout(removeTimer);
   document.getElementById(TOAST_ID)?.remove();
 
   const toast = document.createElement("div");
@@ -15,8 +20,8 @@ export function showToast(message, type = "success") {
   document.body.append(toast);
 
   requestAnimationFrame(() => toast.classList.add("visible"));
-  setTimeout(() => {
+  hideTimer = setTimeout(() => {
     toast.classList.remove("visible");
-    setTimeout(() => toast.remove(), FADE_MS);
+    removeTimer = setTimeout(() => toast.remove(), FADE_MS);
   }, VISIBLE_MS);
 }

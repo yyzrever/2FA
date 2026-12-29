@@ -45,3 +45,25 @@ export function isValidBase32(value) {
     return false;
   }
 }
+
+export function encodeBase32(bytes) {
+  const input = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes ?? []);
+  let buffer = 0;
+  let bitCount = 0;
+  let output = "";
+
+  for (const byte of input) {
+    buffer = (buffer << 8) | byte;
+    bitCount += 8;
+    while (bitCount >= 5) {
+      bitCount -= 5;
+      output += ALPHABET[(buffer >> bitCount) & 31];
+    }
+  }
+
+  if (bitCount > 0) {
+    output += ALPHABET[(buffer << (5 - bitCount)) & 31];
+  }
+
+  return output;
+}

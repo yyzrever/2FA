@@ -8,32 +8,24 @@ export function setHidden(element, hidden) {
   element.classList.toggle("hidden", hidden);
 }
 
-export function setText(element, text) {
-  element.textContent = text;
+function markCopied(button, duration = 1500) {
+  button.classList.add("copied");
+  clearTimeout(button.copiedTimer);
+  button.copiedTimer = setTimeout(() => button.classList.remove("copied"), duration);
 }
 
-const flashTimers = new WeakMap();
+export async function copyWithFeedback(text, button) {
+  await navigator.clipboard.writeText(text);
+  markCopied(button);
+}
 
-export function flashButton(button, label, className, duration = 1500) {
-  const pending = flashTimers.get(button);
-  if (pending) clearTimeout(pending.timer);
-
-  const original = pending?.original ?? button.textContent;
-  button.textContent = label;
-  button.classList.add(className);
-
-  const timer = setTimeout(() => {
-    button.textContent = original;
-    button.classList.remove(className);
-    flashTimers.delete(button);
-  }, duration);
-
-  flashTimers.set(button, { timer, original });
+export function isImeEvent(event) {
+  return Boolean(event?.isComposing || event?.keyCode === 229);
 }
 
 export function readFileAsText(file, maxBytes) {
   if (maxBytes && file.size > maxBytes) {
-    return Promise.reject(new Error("That file is too large."));
+    return Promise.reject(new Error("fileTooLarge"));
   }
   return file.text();
 }

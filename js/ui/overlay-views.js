@@ -1,8 +1,17 @@
-import { byId, flashButton, setHidden } from "../dom.js";
+import { byId, copyWithFeedback, setHidden } from "../dom.js";
 import { getDonationTarget, requiresChain } from "../donations.js";
+import { t } from "../i18n.js";
 import { showToast } from "./toast.js";
 
-const VIEW_IDS = ["mainView", "donateView", "privacyView"];
+const VIEW_IDS = [
+  "mainView",
+  "donateView",
+  "privacyView",
+  "languageView",
+  "passcodeView",
+  "exportWarnView",
+  "importPasscodeView"
+];
 
 export function mountOverlayViews() {
   const donateLink = byId("donateLink");
@@ -47,8 +56,10 @@ export function mountOverlayViews() {
 
     addressLabel.textContent = target.label;
     addressBox.textContent = target.address;
+    copyAddressBtn.classList.remove("copied");
+    clearTimeout(copyAddressBtn.copiedTimer);
     addressQR.src = target.qr;
-    addressQR.alt = `${target.label} address QR code`;
+    addressQR.alt = t("addressQrAlt", { label: target.label });
     setHidden(addressQR, false);
     setHidden(addressWrap, false);
   }
@@ -96,10 +107,11 @@ export function mountOverlayViews() {
     if (!address) return;
 
     try {
-      await navigator.clipboard.writeText(address);
-      flashButton(copyAddressBtn, "✓", "copied");
+      await copyWithFeedback(address, copyAddressBtn);
     } catch {
-      showToast("Couldn't copy to clipboard.", "error");
+      showToast(t("copyFailed"), "error");
     }
   });
+
+  return { showView };
 }

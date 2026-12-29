@@ -1,97 +1,137 @@
-# 2FA Authenticator
+# 🛡️ 2FA Authenticator
 
-A browser extension for generating TOTP (Time-Based One-Time Password) codes — fully offline, no cloud, no tracking. Works on Chrome, Brave, Edge, and Opera.
+**Your two-factor codes, right in your browser. Private, offline and simple.**
+
+> ## 💚 FREE FOREVER. 100% AD-FREE.
+> No ads. No subscriptions. No sign-up. No tracking. Every feature is included for everyone.
+
+2FA Authenticator creates the 6-digit codes that websites ask for when you sign in with two-factor authentication. Your accounts are encrypted and stay on your device.
+
+Made for Chrome and other Chromium-based browsers, such as Brave, Edge and Opera.
+
+## ✨ What's new in Version 2.0
+
+- **Passcode protection:** your accounts are now encrypted and locked with a 6-digit passcode
+- **Lock button:** lock the extension at any time
+- **Encrypted backups:** exported files are protected with your passcode
+- **Google Authenticator import:** bring in one account or many from its export QR codes
+- **12 languages:** choose yours the first time you open the extension
+- **Safer deleting:** every deletion asks you to confirm first
+- **A cleaner design** that looks the same in every language
 
 ## Features
 
-- Generates 6-digit TOTP codes compatible with Google Authenticator
-- Live 30-second countdown timer
-- Search accounts by issuer or account name, with results sorted by best match
-- Copy codes with one click
-- Add accounts by typing the secret key or uploading a QR code image
-- QR code scanning auto-fills issuer, account name, and secret key
-- Delete accounts
-- Export accounts as a local JSON backup
-- In-app Privacy page
-- 100% client-side — your secrets never leave your device
+**Codes**
+- 6-digit codes that refresh automatically, with a live countdown
+- Copy a code with one click
+- Search by service or account name
 
-## Installation
+**Adding and managing accounts**
+- Upload a picture of a QR code and the details are filled in for you
+- Or type in the secret key yourself
+- Import and export your accounts
+- Delete accounts you no longer need
 
-This extension works on any Chromium-based browser — Chrome, Brave, Edge, and Opera.
+**Protection**
+- 6-digit passcode, which you can change at any time
+- A waiting period after too many wrong tries
 
-1. Download or clone this repository
-2. Download the QR decoder library into `js/vendor/`:
-   - Run in terminal: `mkdir -p js/vendor && curl -o js/vendor/jsQR.js https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`
-   - Or visit `https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js`, then right-click → **Save As** → save as `js/vendor/jsQR.js`
-3. Open your browser and navigate to the extensions page:
+## 🌍 Supported languages
+
+| | | |
+|---|---|---|
+| English | 中文 (Chinese) | 日本語 (Japanese) |
+| 한국어 (Korean) | Français (French) | Español (Spanish) |
+| Italiano (Italian) | Русский (Russian) | Português (Portuguese) |
+| Deutsch (German) | Tiếng Việt (Vietnamese) | Bahasa Indonesia (Indonesian) |
+
+To switch language, click **Language** at the bottom of the extension.
+
+## 📥 Installation
+
+1. On this page, click **Code**, then **Download ZIP**, and unzip the file
+2. Open your browser's extensions page:
    - Chrome: `chrome://extensions`
    - Brave: `brave://extensions`
    - Edge: `edge://extensions`
    - Opera: `opera://extensions`
-4. Enable **Developer mode** (top right toggle)
-5. Click **Load unpacked** and select the extension folder
+3. Turn on **Developer mode**
+4. Click **Load unpacked** and choose the unzipped folder that contains `manifest.json`
 
-Your extension folder should contain:
+Keep the folder where it is. The browser needs it to run the extension.
 
-```
-2fa-authenticator/
-├── manifest.json
-├── popup.html
-├── styles.css
-├── icon.png
-├── qr/
-└── js/
-    ├── popup.js
-    ├── base32.js
-    ├── totp.js
-    ├── otpauth.js
-    ├── backup.js
-    ├── storage.js
-    ├── account-store.js
-    ├── qr-scanner.js
-    ├── donations.js
-    ├── dom.js
-    ├── ui/
-    │   ├── account-list.js
-    │   ├── add-account.js
-    │   ├── backup-controls.js
-    │   ├── overlay-views.js
-    │   ├── timer.js
-    │   └── toast.js
-    └── vendor/
-        └── jsQR.js
-```
+## 🚀 Getting started
 
-All modules are native ES modules loaded through `js/popup.js`; only the vendored
-`jsQR.js` bundle is loaded as a classic script.
+1. Click the extension icon and choose your language
+2. Create a 6-digit passcode and enter it again to confirm
+3. Click **+ Add account** and add your first account
 
-## Usage
+**If you're updating from an earlier version,** your accounts are kept. You'll be asked to create a passcode the first time you open Version 2.0.
 
-- Click the extension icon in your toolbar to open it
-- Add an account using the **+ Add account** form:
-  - **Type tab** — enter the issuer name, account email/username, and base32 secret key manually
-  - **Scan QR tab** — upload a QR code image from your 2FA setup page; issuer, account, and secret are filled in automatically
-- Use the **search bar** to filter accounts by issuer or account name — results sort by best match as you type
-- Click **Copy** to copy a code to your clipboard
-- Click **Import** to load accounts from a backup — the file type is detected from its contents, not its extension:
-  - a versioned backup exported by this extension
-  - a plain JSON array of `{ issuer, account, secret }` objects (older backups)
-  - any text file containing `otpauth://totp/...` URIs, one per line or wrapped across lines
-  - duplicates, malformed entries, and secrets that aren't valid base32 are skipped, and the result is reported as `N imported · N already added · N skipped`
-- Click **Export** to save a timestamped JSON backup. Each entry includes both the raw fields and an
-  `otpauth://` URI, so the file can be re-imported here or read by other authenticator apps
-- Click **Delete** to enter delete mode — a red remove button appears on each card
-- Click **Donate** to support the project with crypto
-- Click **Privacy** to view our privacy policy
+### Add an account
 
-## Privacy
+When a website shows you a QR code for two-factor setup, take a screenshot of it. Then click **+ Add account**, choose **Scan QR** and upload the picture.
 
-This extension collects no data. Everything is stored locally in your browser using `chrome.storage.local`. Nothing is sent to any server. The QR decoder (`jsQR`) runs entirely offline inside the extension.
+If you have a secret key instead, choose **Type**, enter the details and click **Add**.
+
+Only accounts that use 6-digit, time-based codes are supported. This is what most websites use.
+
+### Copy a code
+
+Click the copy icon next to the code, then paste it into the website.
+
+### Delete an account
+
+Click **Delete**, then the **✕** next to the account, and confirm. Deleting can't be undone, so turn off two-factor authentication on that website first or make sure you have another way in.
+
+## 💾 Import and Export
+
+**Export** saves all your accounts to one encrypted backup file. You'll need to enter your passcode first.
+
+- Remember the passcode you used. If you change it later, older backups still need the old one
+- Backup files can only be opened by this extension, not by other authenticator apps
+
+**Import** can read:
+
+- Backups made by this extension, including older ones that weren't encrypted
+- Text files containing `otpauth://` setup links, one per line
+- Google Authenticator export links
+
+To use a Google Authenticator export **QR code**, upload it with **Scan QR** instead.
+
+After an import you'll see how many accounts were added and skipped. Before you delete the original file, check that the new codes work.
+
+## 🔒 Passcode and security
+
+- You enter your passcode once after opening the browser. The extension then stays unlocked until you click **Lock** or fully quit the browser
+- Closing the extension doesn't lock it. On a Mac, closing the browser window doesn't lock it either, because the browser keeps running
+- After every 5 wrong tries in a row, you have to wait 30 seconds. After 1,000 wrong tries, the wait is 24 hours
+- Your accounts are encrypted on your device, and your passcode is never saved
+
+**Forgot your passcode?** It can't be recovered. Click **Reset extension** to start again. That deletes every account saved in the extension. You can then restore a backup if you have one and know its passcode.
+
+**Good to know:** a 6-digit passcode helps keep out people who use your computer. It can't fully protect you if someone copies your browser files or a backup file and tries every possible passcode. Keep your computer and your backups secure.
+
+## 🕵️ Privacy
+
+- **Nothing is collected.** No analytics, no trackers and no crash reports
+- **Nothing is sent anywhere.** The extension makes no network requests, and QR codes are read on your device
+- **No account needed.** There's no sign-up and no cloud storage
+
+Your accounts only leave the extension when you export a backup or copy a code yourself.
+
+For full details, read the [Privacy Policy](./PRIVACY.md).
+
+## ❤️ Support the project
+
+2FA Authenticator will always be free. If you'd like to help, click **Donate** in the extension. Donations are optional and don't unlock anything.
 
 ## Contact
 
-For questions or support, reach out at [klaus@mikaelsons.com](mailto:klaus@mikaelsons.com)
+Questions or problems? Email [klaus@mikaelsons.com](mailto:klaus@mikaelsons.com)
 
 ## License
 
-MIT — Copyright (c) 2026 Mikaelsons. See [LICENSE](./LICENSE) for details.
+Open source under the [MIT License](./LICENSE). Copyright (c) 2026 Mikaelsons.
+
+QR codes are read using [jsQR](https://github.com/cozmo/jsQR), under the [Apache 2.0 License](./js/vendor/jsQR.LICENSE).

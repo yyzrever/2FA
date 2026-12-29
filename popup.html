@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>2FA Authenticator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
+<body class="booting">
   <div id="mainView">
     <div class="header">
       <div class="header-left">
-        <div class="logo">🛡️</div>
-        <div>
-          <div class="app-title">2FA Authenticator</div>
+        <div class="logo" aria-hidden="true">🛡️</div>
+        <div class="header-copy">
+          <div class="app-title" data-i18n="appTitle">2FA Authenticator</div>
           <div class="account-count" id="accountCount">0 accounts</div>
         </div>
       </div>
+      <button id="lockNowBtn" class="lock-now-btn" type="button" data-i18n="lockNow">Lock</button>
     </div>
 
     <div class="timer-bar-wrap">
       <div class="timer-bar-label">
-        <span>Codes refresh every 30s</span>
+        <span id="timerPeriod">Codes refresh every 30s</span>
         <span id="timerSeconds" class="timer-seconds">30s</span>
       </div>
       <div class="timer-track">
@@ -29,31 +29,73 @@
     </div>
 
     <div class="search-wrap">
-      <div class="search-icon">🔍</div>
-      <input id="searchInput" class="search-input" placeholder="Search accounts..." />
-      <button id="searchClear" class="search-clear" hidden>✕</button>
+      <div class="search-icon" aria-hidden="true">🔍</div>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search accounts..."
+        aria-label="Search accounts"
+        data-i18n-placeholder="searchPlaceholder"
+        data-i18n-aria="searchAria"
+      />
+      <button
+        id="searchClear"
+        class="search-clear"
+        type="button"
+        hidden
+        aria-label="Clear search"
+        data-i18n-aria="clearSearch"
+      >✕</button>
     </div>
 
     <div id="list"></div>
 
     <div class="add-section">
-      <div class="add-toggle" id="addToggle">+ Add account</div>
+      <button
+        class="add-toggle"
+        id="addToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="addForm"
+      >
+        + Add account
+      </button>
       <div class="add-form" id="addForm">
-        <input id="issuer" placeholder="Issuer (e.g. Google)" maxlength="15" />
-        <input id="account" placeholder="Account (e.g. you@email.com)" maxlength="20" />
+        <input
+          id="issuer"
+          placeholder="Issuer (e.g. Google)"
+          maxlength="32"
+          autocomplete="off"
+          data-i18n-placeholder="issuerPlaceholder"
+        />
+        <input
+          id="account"
+          placeholder="Account (e.g. you@email.com)"
+          maxlength="32"
+          autocomplete="off"
+          data-i18n-placeholder="accountPlaceholder"
+        />
 
         <div class="secret-tabs" id="secretTabs">
-          <button class="secret-tab active" id="tabType" type="button">Type</button>
-          <button class="secret-tab" id="tabScan" type="button">📷 Scan QR</button>
+          <button class="secret-tab active" id="tabType" type="button" data-i18n="tabType">Type</button>
+          <button class="secret-tab" id="tabScan" type="button" data-i18n="tabScan">📷 Scan QR</button>
         </div>
 
         <div id="secretTypePane">
-          <input id="secret" placeholder="Secret key" />
+          <input
+            id="secret"
+            placeholder="Secret key"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+            data-i18n-placeholder="secretPlaceholder"
+          />
         </div>
 
         <div id="secretScanPane" class="hidden">
-          <label class="qr-upload-label" id="qrUploadLabel">
-            <span id="qrUploadText">📂 Upload QR image</span>
+          <label class="qr-upload-label">
+            <span id="qrUploadText" data-i18n="uploadQr">📂 Upload QR image</span>
             <input type="file" id="qrFileInput" accept="image/*" class="hidden" />
           </label>
           <div id="qrStatus" class="qr-status hidden"></div>
@@ -62,63 +104,85 @@
         <div id="formError" class="form-error hidden"></div>
 
         <div class="form-actions">
-          <button id="addBtn" class="btn-primary">Add</button>
-          <button id="cancelBtn" class="btn-ghost">Cancel</button>
+          <button id="addBtn" class="btn-primary" type="button" data-i18n="add">Add</button>
+          <button id="cancelBtn" class="btn-ghost" type="button" data-i18n="cancel">Cancel</button>
         </div>
       </div>
     </div>
 
     <div class="footer-actions">
       <div class="footer-actions-group">
-        <label id="importLabel" class="btn-ghost">Import<input type="file" id="importFileInput" accept=".json,.txt,.csv,text/plain,application/json" class="hidden" /></label>
-        <button id="exportBtn" class="btn-ghost">Export</button>
+        <label id="importLabel" class="btn-ghost">
+          <span data-i18n="import">Import</span>
+          <input
+            type="file"
+            id="importFileInput"
+            accept=".json,.txt,.csv,text/plain,application/json"
+            class="hidden"
+          />
+        </label>
+        <button id="exportBtn" class="btn-ghost" type="button" data-i18n="export">Export</button>
       </div>
-      <button id="deleteModeBtn" class="btn-ghost btn-danger">Delete</button>
+      <button id="deleteModeBtn" class="btn-ghost btn-danger" type="button" data-i18n="delete">Delete</button>
     </div>
 
     <div class="footer-nav">
-      <a href="https://github.com/yyzrever/2FA" target="_blank">GitHub</a>
+      <a href="https://github.com/yyzrever/2FA" target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="footer-dot">·</span>
-      <a id="donateLink" href="#">Donate</a>
+      <a id="donateLink" href="#" data-i18n="donate">Donate</a>
       <span class="footer-dot">·</span>
-      <a id="privacyLink" href="#">Privacy</a>
+      <a id="privacyLink" href="#" data-i18n="privacy">Privacy</a>
+      <span class="footer-dot">·</span>
+      <a id="languageLink" href="#" data-i18n="language">Language</a>
+      <span class="footer-dot">·</span>
+      <a id="passcodeLink" href="#" data-i18n="passcode">Passcode</a>
     </div>
   </div>
 
   <div id="donateView" class="overlay-view hidden">
     <div class="overlay-header">
-      <button class="back-btn" id="donateBack">← Back</button>
-      <div class="overlay-title">Donate</div>
+      <button class="back-btn" id="donateBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="donate">Donate</div>
     </div>
     <div class="overlay-body">
-      <p class="donate-desc">Support this free open source project with crypto.</p>
+      <p class="donate-desc" data-i18n="donateDesc">Support this free open source project with crypto.</p>
       <div class="coin-grid" id="coinGrid">
-        <button class="coin-btn" data-coin="BTC">BTC</button>
-        <button class="coin-btn" data-coin="ETH">ETH</button>
-        <button class="coin-btn" data-coin="USDT">USDT</button>
-        <button class="coin-btn" data-coin="USDC">USDC</button>
-        <button class="coin-btn" data-coin="SOL">SOL</button>
-        <button class="coin-btn" data-coin="TRX">TRX</button>
-        <button class="coin-btn" data-coin="BNB">BNB</button>
-        <button class="coin-btn" data-coin="LTC">LTC</button>
-        <button class="coin-btn" data-coin="POL">POL</button>
+        <button class="coin-btn" type="button" data-coin="BTC">BTC</button>
+        <button class="coin-btn" type="button" data-coin="ETH">ETH</button>
+        <button class="coin-btn" type="button" data-coin="USDT">USDT</button>
+        <button class="coin-btn" type="button" data-coin="USDC">USDC</button>
+        <button class="coin-btn" type="button" data-coin="SOL">SOL</button>
+        <button class="coin-btn" type="button" data-coin="TRX">TRX</button>
+        <button class="coin-btn" type="button" data-coin="BNB">BNB</button>
+        <button class="coin-btn" type="button" data-coin="LTC">LTC</button>
+        <button class="coin-btn" type="button" data-coin="POL">POL</button>
       </div>
       <div class="chain-wrap hidden" id="chainWrap">
-        <div class="chain-label">Select network</div>
+        <div class="chain-label" data-i18n="selectNetwork">Select network</div>
         <div class="chain-grid" id="chainGrid">
-          <button class="chain-btn" data-chain="ERC20">ERC20</button>
-          <button class="chain-btn" data-chain="BEP20">BEP20</button>
-          <button class="chain-btn" data-chain="TRC20">TRC20</button>
-          <button class="chain-btn" data-chain="SOL">SOL</button>
-          <button class="chain-btn" data-chain="POL">POL</button>
+          <button class="chain-btn" type="button" data-chain="ERC20">ERC20</button>
+          <button class="chain-btn" type="button" data-chain="BEP20">BEP20</button>
+          <button class="chain-btn" type="button" data-chain="TRC20">TRC20</button>
+          <button class="chain-btn" type="button" data-chain="SOL">SOL</button>
+          <button class="chain-btn" type="button" data-chain="POL">POL</button>
         </div>
       </div>
       <div class="address-wrap hidden" id="addressWrap">
         <div class="address-label" id="addressLabel"></div>
-        <img id="addressQR" class="qr-image hidden" src="" alt="QR Code" />
-        <div class="address-box-wrap">
-          <div class="address-box" id="addressBox"></div>
-          <button class="address-copy-btn" id="copyAddressBtn" title="Copy">⎘</button>
+        <img id="addressQR" class="qr-image hidden" src="" alt="QR Code" data-i18n-alt="qrCodeAlt" />
+        <div class="address-box">
+          <div class="address-value" id="addressBox"></div>
+          <button
+            class="copy-btn"
+            id="copyAddressBtn"
+            type="button"
+            title="Copy"
+            aria-label="Copy address"
+            data-i18n-title="copy"
+            data-i18n-aria="copyAddress"
+          >
+            <img src="icons/copy.png" alt="" draggable="false">
+          </button>
         </div>
       </div>
     </div>
@@ -126,42 +190,144 @@
 
   <div id="privacyView" class="overlay-view hidden">
     <div class="overlay-header">
-      <button class="back-btn" id="privacyBack">← Back</button>
-      <div class="overlay-title">Privacy</div>
+      <button class="back-btn" id="privacyBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="privacy">Privacy</div>
     </div>
     <div class="overlay-body privacy-body">
       <div class="privacy-item">
-        <div class="privacy-icon">🔒</div>
+        <div class="privacy-icon" aria-hidden="true">🔒</div>
         <div>
-          <div class="privacy-title">No data collected</div>
-          <div class="privacy-text">We collect absolutely nothing. No analytics, no telemetry, no crash reports.</div>
+          <div class="privacy-title" data-i18n="privacyNoDataTitle">No data collected</div>
+          <div class="privacy-text" data-i18n="privacyNoDataText">We collect absolutely nothing. No analytics, no telemetry, no crash reports.</div>
         </div>
       </div>
       <div class="privacy-item">
-        <div class="privacy-icon">📱</div>
+        <div class="privacy-icon" aria-hidden="true">📱</div>
         <div>
-          <div class="privacy-title">Stored locally only</div>
-          <div class="privacy-text">Your 2FA secrets are stored in <code>chrome.storage.local</code> on your device only.</div>
+          <div class="privacy-title" data-i18n="privacyLocalTitle">Stored locally only</div>
+          <div class="privacy-text" data-i18n-html="privacyLocalHtml">Your 2FA secrets are encrypted in <code>chrome.storage.local</code> and unlocked with your 6-digit passcode for this browser session. Use Lock, or fully quit the browser, to lock them again.</div>
         </div>
       </div>
       <div class="privacy-item">
-        <div class="privacy-icon">🌐</div>
+        <div class="privacy-icon" aria-hidden="true">🌐</div>
         <div>
-          <div class="privacy-title">No network requests</div>
-          <div class="privacy-text">This extension never makes any network requests. Everything runs 100% offline.</div>
+          <div class="privacy-title" data-i18n="privacyOfflineTitle">No network requests</div>
+          <div class="privacy-text" data-i18n="privacyOfflineText">This extension never makes any network requests. Everything runs 100% offline.</div>
         </div>
       </div>
       <div class="privacy-item">
-        <div class="privacy-icon">👁️</div>
+        <div class="privacy-icon" aria-hidden="true">👁️</div>
         <div>
-          <div class="privacy-title">No third parties</div>
-          <div class="privacy-text">No ads, no trackers, no third-party SDKs of any kind.</div>
+          <div class="privacy-title" data-i18n="privacyThirdTitle">No third parties</div>
+          <div class="privacy-text" data-i18n="privacyThirdText">No ads, no trackers, no third-party SDKs of any kind.</div>
         </div>
       </div>
       <div class="opensource-badge">
-        <span>⭐ Fully Open Source</span>
-        <a href="https://github.com/yyzrever/2FA" target="_blank">View on GitHub →</a>
+        <span data-i18n="openSource">⭐ Fully Open Source</span>
+        <a href="https://github.com/yyzrever/2FA" target="_blank" rel="noopener noreferrer" data-i18n="viewGithub">View on GitHub →</a>
       </div>
+    </div>
+  </div>
+
+  <div id="exportWarnView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <button class="back-btn" id="exportBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="exportWarningTitle">Export backup?</div>
+    </div>
+    <div class="overlay-body export-warn-body">
+      <p class="export-warn-text" data-i18n="exportWarningText">This backup is encrypted with your passcode. Store the file and passcode somewhere secure.</p>
+      <div class="pin-field">
+        <div class="pin-label" id="exportPinLabel" data-i18n="exportPasscode">Enter your passcode to export</div>
+        <div id="exportPin" class="pin-boxes"></div>
+      </div>
+      <div id="exportError" class="form-error hidden"></div>
+      <div class="export-warn-actions">
+        <button id="exportConfirm" class="btn-primary" type="button" data-i18n="exportConfirm">Export</button>
+        <button id="exportCancel" class="btn-ghost" type="button" data-i18n="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="languageView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <button class="back-btn" id="languageBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="language">Language</div>
+    </div>
+    <div class="overlay-body">
+      <div class="language-list" id="languageList"></div>
+    </div>
+  </div>
+
+  <div id="passcodeView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <button class="back-btn" id="passcodeBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="passcode">Passcode</div>
+    </div>
+    <div class="overlay-body lock-body">
+      <p class="lock-hint" id="passcodeHint" data-i18n="changePasscodeHint">Enter your current passcode, then choose a new 6-digit passcode.</p>
+      <div class="pin-field">
+        <div class="pin-label" id="currentPinLabel" data-i18n="currentPasscode">Current passcode</div>
+        <div id="currentPin" class="pin-boxes"></div>
+      </div>
+      <div class="pin-field">
+        <div class="pin-label" id="newPinLabel" data-i18n="newPasscode">New passcode</div>
+        <div id="newPin" class="pin-boxes"></div>
+      </div>
+      <div class="pin-field">
+        <div class="pin-label" id="confirmNewPinLabel" data-i18n="confirmNewPasscode">Confirm new passcode</div>
+        <div id="confirmNewPin" class="pin-boxes"></div>
+      </div>
+      <div id="passcodeError" class="form-error hidden"></div>
+      <button id="passcodeSubmit" class="btn-primary lock-submit" type="button" data-i18n="savePasscode">Save passcode</button>
+    </div>
+  </div>
+
+  <div id="lockView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <div class="overlay-title" id="lockTitle" data-i18n="unlockTitle">Enter your passcode</div>
+    </div>
+    <div class="overlay-body lock-body">
+      <p class="lock-hint" id="lockHint" data-i18n="unlockHint">Enter your 6-digit passcode to unlock this browser session.</p>
+      <div class="pin-field" id="pinInputField">
+        <div class="pin-label" id="pinInputLabel" data-i18n="pinPlaceholder">6-digit passcode</div>
+        <div id="pinInput" class="pin-boxes"></div>
+      </div>
+      <div class="pin-field hidden" id="pinConfirmField">
+        <div class="pin-label" id="pinConfirmLabel" data-i18n="confirmPin">Confirm passcode</div>
+        <div id="pinConfirm" class="pin-boxes"></div>
+      </div>
+      <div id="lockError" class="form-error hidden"></div>
+      <button id="lockSubmit" class="btn-primary lock-submit" type="button" data-i18n="unlock">Unlock</button>
+      <button id="forgotPasscode" class="lock-text-btn" type="button" data-i18n="forgotPasscode">Reset extension</button>
+      <button id="resetCancel" class="btn-ghost lock-submit hidden" type="button" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div id="importPasscodeView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <button class="back-btn" id="importPasscodeBack" type="button" data-i18n="back">← Back</button>
+      <div class="overlay-title" data-i18n="importPasscodeTitle">Encrypted backup</div>
+    </div>
+    <div class="overlay-body lock-body">
+      <p class="lock-hint" id="importPasscodeHint" data-i18n="importPasscodeHint">Enter the passcode used when this backup was exported.</p>
+      <div class="pin-field">
+        <div class="pin-label" id="importPinLabel" data-i18n="importPasscode">Backup passcode</div>
+        <div id="importPin" class="pin-boxes"></div>
+      </div>
+      <div id="importError" class="form-error hidden"></div>
+      <button id="importConfirm" class="btn-primary lock-submit" type="button" data-i18n="import">Import</button>
+      <button id="importCancel" class="btn-ghost lock-submit" type="button" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div id="setupView" class="overlay-view hidden">
+    <div class="overlay-header">
+      <div class="overlay-title" data-i18n="chooseLanguage">Choose your language</div>
+    </div>
+    <div class="overlay-body setup-body">
+      <p class="setup-hint" data-i18n="setupHint">You can change this later from Language at the bottom of the extension.</p>
+      <div class="language-list" id="setupLanguageList"></div>
+      <button id="setupContinue" class="btn-primary setup-continue" type="button" data-i18n="continue">Continue</button>
     </div>
   </div>
 
